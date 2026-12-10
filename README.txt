@@ -23,3 +23,7 @@ v45: Report header (TELEMEDICINE • AAM-UPHCs / DAILY PERFORMANCE REPORT / sub-
      PNG / PDF export now renders from an off-screen fixed-width clone: KPI section is one compact row of 7 cards
      (icon, label, value, sub-text) in the same style as the reference screenshot; layout is identical on every screen size.
      WEST BENGAL SUMMARY labels and values enlarged (wrap inside their cells, never spill).
+
+v46: Report header restyled like the AAM-HWC report (large centred TELEMEDICINE • AAM-UPHCs title inside the tri-colour band);
+     KPI cards redesigned (icon tile, label, value, dashed footer, hover lift); the three on-screen charts removed
+     (Chart.js no longer loaded); main table fonts enlarged; Paschim Bardhaman [A]/[B] changed from 38 to 37.

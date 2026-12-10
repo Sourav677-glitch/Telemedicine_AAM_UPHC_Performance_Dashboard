@@ -153,8 +153,8 @@ const FORMULA_CONFIG = [
   {
     "sl": 10,
     "district": "Paschim Bardhaman",
-    "operational": 38,
-    "enabled": 38,
+    "operational": 37,
+    "enabled": 37,
     "cFormula": "=COUNTIFS(pivot!L:L,\"*\"&\" Paschim Bardhaman\"&\"*\",pivot!M:M,\">=10\")",
     "gFormula": "=COUNTIF(rec!B:B,\"HUB UPHC Paschim BUrdwan\"&\"*\")",
     "jFormula": "=SUMIFS(pivot!$F:$F,pivot!$C:$C,\"PASCHIM BARDHAMAN\",pivot!$B:$B,\"*\"&\" PASCHIM BARDHAMAN\"&\"*\")",
@@ -712,12 +712,6 @@ function renderTable(rows){
 
   // Keep the WEST BENGAL SUMMARY cards synchronized with the generated report.
   // These are the same aggregates used by the total row above.
-  $("sumOperational").textContent=fmt0(op);
-  $("sumEnabled").textContent=fmt0(en);
-  $("sumActive").textContent=fmt0(ac);
-  $("sumDoctors").textContent=fmt0(dr);
-  $("sumSpoke").textContent=fmt0(sp);
-  $("sumHub").textContent=fmt0(hu);
 
   $("reportFooter").innerHTML=`<tr class="total-row">
     <td colspan="2">WEST BENGAL</td>
@@ -796,7 +790,6 @@ async function generateReport(){
     $("reportDateText").textContent=`${formatDateLong(APP.reportDate)} | 5:00PM`;
     renderKpis(rows);
     renderTable(rows);
-    renderCharts(rows);
 
     $("reportSection").classList.remove("hidden");
     ["excelBtn","pdfBtn","pngBtn"].forEach(id=>$(id).disabled=false);
@@ -1037,17 +1030,6 @@ async function renderReport4K(opts){
   clone.id="reportPaperExport";
   clone.classList.add("export-capture");
   clone.querySelectorAll(".analytics-grid, canvas").forEach(n=>n.remove());
-
-  // Small icons above each KPI label (real elements render more reliably than pseudo-elements).
-  const ICONS=["📈","🏥","👥","🩺","📊","⚠️","🗺️"];
-  clone.querySelectorAll(".kpi-grid > .kpi").forEach((card,i)=>{
-    const label=card.querySelector(":scope > span");
-    if(!label) return;
-    const ico=document.createElement("em");
-    ico.className="exp-ico";
-    ico.textContent=ICONS[i]||"•";
-    label.insertBefore(ico,label.firstChild);
-  });
 
   const wrap=document.createElement("div");
   wrap.className="export-wrapper";
